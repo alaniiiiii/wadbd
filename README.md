@@ -1,7 +1,7 @@
 > ## 中文修改版说明
 >
 > 本仓库 fork 自 [Magisk-Modules-Alt-Repo/wadbd](https://github.com/Magisk-Modules-Alt-Repo/wadbd)，原作者 [rhythmcache](https://github.com/rhythmcache)。
-> 本仓库在其基础上做中文汉化与功能增强，当前版本 `4.9.8-cn`（versionCode 20），对应上游版本为 `4.3`（versionCode 6）。
+> 本仓库在其基础上做中文汉化与功能增强，当前版本 `4.9.9-cn`（versionCode 21），对应上游版本为 `4.3`（versionCode 6）。
 >
 > 原始项目以 GNU GPL-3.0 协议发布（见 [LICENSE](LICENSE)），本仓库沿用同一协议，原始版权归原作者所有。
 >
@@ -15,6 +15,7 @@
 > | 新增 | `post-fs-data.sh` | 开机把模块内 `adb_keys.preload` 补入系统授权名单，按指纹去重 |
 > | 调整 | `customize.sh` | 安装时补 `service.sh` / `keytool.sh` 的可执行权限；不再删除 `action.sh` |
 > | 调整 | `webroot/index.html`、`webroot/assets/index.min.js` | 增加公钥管理卡片与关于信息 |
+> | 调整 | `webroot/index.html`、`webroot/assets/index.min.js` | 移除设备信息卡片，状态查询由 7 次 shell 调用合并为 2 次 |
 >
 > 修改日期：2026-12-14
 >
