@@ -35,4 +35,12 @@ ui_print "- 正在检查安装环境..."
 set_perm_recursive "$MODPATH/system" 0 0 0755 0755
 chmod 755 "$MODPATH/service.sh" 2>/dev/null
 chmod 755 "$MODPATH/keytool.sh" 2>/dev/null
+
+# 迁移旧版本存放在模块目录内的公钥备份：模块升级会整体替换模块目录
+PERSIST_DIR=/data/adb/wadbd
+mkdir -p "$PERSIST_DIR"
+if [ -f "/data/adb/modules/wadbd/adb_keys.preload" ] && [ ! -f "$PERSIST_DIR/adb_keys.preload" ]; then
+    cp -f "/data/adb/modules/wadbd/adb_keys.preload" "$PERSIST_DIR/adb_keys.preload"
+    ui_print "- 已迁移公钥备份到 $PERSIST_DIR"
+fi
 ui_print "- 安装完成！"

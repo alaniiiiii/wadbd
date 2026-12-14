@@ -1,8 +1,17 @@
 #!/system/bin/sh
 # 公钥管理：模块内保存 + 系统授权导入 / 单个删除 / 重命名
 MODDIR=${0%/*}
-PRE="$MODDIR/adb_keys.preload"
+# 公钥备份存放在模块目录之外：模块升级会整体替换模块目录，放在里面会被清空
+PERSIST_DIR=/data/adb/wadbd
+PRE="$PERSIST_DIR/adb_keys.preload"
+LEGACY="$MODDIR/adb_keys.preload"
 SYS=/data/misc/adb/adb_keys
+
+mkdir -p "$PERSIST_DIR" 2>/dev/null
+# 兼容旧版本留在模块目录内的备份
+if [ ! -f "$PRE" ] && [ -f "$LEGACY" ]; then
+    cp -f "$LEGACY" "$PRE" 2>/dev/null
+fi
 
 ensure_sys() {
     mkdir -p /data/misc/adb

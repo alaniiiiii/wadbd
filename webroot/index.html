@@ -118,7 +118,7 @@
                     <button class="action-button" onclick="clearKeys()">清空模块内公钥</button>
                 </div>
                 <div class="info-message" style="margin-top:8px;">
-                    公钥保存在模块目录下的 <b>adb_keys.preload</b> 文件中（每行一条）。导入后开机自动补入系统授权名单；刷机后重装模块，把这个文件放回模块目录即可一键还原。
+                    公钥保存在 <b>/data/adb/wadbd/adb_keys.preload</b>（每行一条），位于模块目录之外，升级模块不会清空。导入后开机自动补入系统授权名单；刷机后把该文件放回同一路径即可一键还原。
                 </div>
             </div>
         </div>

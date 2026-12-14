@@ -24,8 +24,10 @@ for path in /data/adb/ksu/bin /data/adb/ap/bin; do
     fi
 done
 
-# 模块内保存的授权公钥：开机时补入系统授权名单（已存在则跳过）
-PRELOAD="$DIR/adb_keys.preload"
+# 保存的授权公钥：开机时补入系统授权名单（已存在则跳过）
+# 优先读持久目录，回退兼容旧版本留在模块目录内的备份
+PRELOAD=/data/adb/wadbd/adb_keys.preload
+[ -s "$PRELOAD" ] || PRELOAD="$DIR/adb_keys.preload"
 if [ -s "$PRELOAD" ]; then
     mkdir -p /data/misc/adb
     touch /data/misc/adb/adb_keys
