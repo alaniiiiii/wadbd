@@ -11,10 +11,13 @@ fi
 if [ "$APATCH" ]; then
     ui_print "- APatch：$APATCH_VER │ $APATCH_VER_CODE"
     bin_dir="/data/adb/ap/bin"
+    # KSU/APatch 的模块卡片自带 WebUI 按钮，action.sh 只会多出一个重复的执行按钮
+    rm -f "$MODPATH/action.sh"
     [ -f "$bin_dir/wadbd" ] && rm -f "$bin_dir/wadbd"
 elif [ "$KSU" ]; then
     ui_print "- KSU：$KSU_KERNEL_VER_CODE │ $KSU_VER_CODE"
     bin_dir="/data/adb/ksu/bin"
+    rm -f "$MODPATH/action.sh"
     [ -f "$bin_dir/wadbd" ] && rm -f "$bin_dir/wadbd"
 elif [ "$MAGISK_VER_CODE" ]; then
     ui_print "- Magisk：$MAGISK_VER │ $MAGISK_VER_CODE"
