@@ -23,3 +23,18 @@ for path in /data/adb/ksu/bin /data/adb/ap/bin; do
         chmod +x "$path/wadbd"
     fi
 done
+
+# 模块内保存的授权公钥：开机时补入系统授权名单（已存在则跳过）
+PRELOAD="$DIR/adb_keys.preload"
+if [ -s "$PRELOAD" ]; then
+    mkdir -p /data/misc/adb
+    touch /data/misc/adb/adb_keys
+    chown 1000:2000 /data/misc/adb /data/misc/adb/adb_keys 2>/dev/null
+    chmod 2750 /data/misc/adb 2>/dev/null
+    chmod 640 /data/misc/adb/adb_keys 2>/dev/null
+    while IFS= read -r k || [ -n "$k" ]; do
+        [ -z "$k" ] && continue
+        kk=${k%% *}
+        grep -qF "$kk " /data/misc/adb/adb_keys 2>/dev/null || echo "$k" >> /data/misc/adb/adb_keys
+    done < "$PRELOAD"
+fi
