@@ -4,4 +4,3 @@ version=4.9.9-cn
 versionCode=21
 author=rhythmcache（中文汉化版）
 description=无线 ADB 控制器：默认开机自启 5555、端口可改、WebUI 内管理授权公钥（保存在 adb_keys.preload，支持改名与单条删除）
-updateJson=https://raw.githubusercontent.com/Magisk-Modules-Alt-Repo/wadbd/main/updateJson
